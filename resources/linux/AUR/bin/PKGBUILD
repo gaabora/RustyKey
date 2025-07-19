@@ -1,0 +1,25 @@
+# Maintainer: CHANGEME_USER <CHANGEME_PMAIL>
+pkgname=CHANGEME_BIN-bin
+pkgver=PKGVER-PLACEHOLDER
+pkgrel=1
+epoch=
+pkgdesc="CHANGEME_DESC"
+arch=('x86_64')
+url="https://github.com/CHANGEME_USER/CHANGEME_NAME"
+license=('MIT')
+provides=('CHANGEME_BIN-bin')
+conflicts=('CHANGEME_BIN' 'CHANGEME_BIN-git')
+source=("https://github.com/CHANGEME_USER/CHANGEME_NAME/releases/download/v${pkgver}-stable/CHANGEME_BIN-linux.tar.gz")
+sha256sums=("SHA-PLACEHOLDER")
+
+package() {
+    cd "$srcdir/"
+
+    install -Dm755 CHANGEME_BIN -t "${pkgdir}/usr/bin/"
+    install -Dm644 README.md -t "${pkgdir}/usr/share/doc/${pkgname%-bin}/"
+    install -Dm0644 -t "$pkgdir/usr/share/applications/" "linux/desktop/CHANGEME_NAME.desktop"
+    for size in 16x16 32x32 64x64 128x128 256x256 512x512; do
+      install -Dm0644 "linux/desktop/icons/hicolor/$size/apps/CHANGEME_BIN.png" \
+        "$pkgdir/usr/share/icons/hicolor/$size/apps/CHANGEME_BIN.png"
+    done
+}
